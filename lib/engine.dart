@@ -1,16 +1,43 @@
 import 'package:dartchess/dartchess.dart';
 import 'package:rhombus_engine/evalution.dart';
 
+/// A simple UCI-compatible chess engine wrapper.
+///
+/// `Engine` maintains a current `Position` from `dartchess` and can process
+/// basic UCI commands such as `uci`, `isready`, `ucinewgame`, `position`,
+/// `go`, `stop`, `eval`, and `quit`.
 class Engine {
+  /// The engine name returned by the `uci` command.
   static const String name = 'Rhombus Engine';
+
+  /// The engine author returned by the `uci` command.
   static const String author = 'Kaleb McKinney';
 
   Position _position = Chess.initial;
 
+  /// Creates a new engine instance initialized to the standard starting position.
   Engine();
 
+  /// The current chess position managed by the engine.
+  ///
+  /// This is the last position set by a `position` command or reset by
+  /// `ucinewgame`.
   Position get position => _position;
 
+  /// Processes a single UCI command string and returns the engine response lines.
+  ///
+  /// Supported commands:
+  /// - `uci`
+  /// - `isready`
+  /// - `ucinewgame`
+  /// - `position`
+  /// - `go`
+  /// - `stop`
+  /// - `eval`
+  /// - `quit`
+  ///
+  /// The returned list may contain zero or more response lines depending on
+  /// the command.
   List<String> processCommand(String line) {
     final trimmed = line.trim();
     if (trimmed.isEmpty) return [];
