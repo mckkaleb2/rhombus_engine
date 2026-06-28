@@ -1,4 +1,5 @@
 import 'package:dartchess/dartchess.dart';
+import 'package:rhombus_engine/evalution.dart';
 
 class Engine {
   static const String name = 'Rhombus Engine';
@@ -31,6 +32,8 @@ class Engine {
         return _handleGo();
       case 'stop':
         return _handleStop();
+      case 'eval':
+        return _handleEval();
       case 'quit':
         return ['quit'];
       default:
@@ -79,7 +82,8 @@ class Engine {
       final fen = fenParts.join(' ');
       try {
         _position = Chess.fromSetup(Setup.parseFen(fen));
-      } catch (_) {
+      } catch (e) {
+        print('Invalid FEN: $fen - Error: $e');
         return;
       }
 
@@ -107,6 +111,13 @@ class Engine {
 
   List<String> _handleStop() {
     return [];
+  }
+
+  List<String> _handleEval() {
+    final fen = _position.fen;
+    final eval = Evalution(fen, _position.turn);
+    final score = eval.evaluate();
+    return ['eval $score'];
   }
 
   Move? _selectBestMove() {
