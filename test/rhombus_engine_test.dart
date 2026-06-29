@@ -32,13 +32,19 @@ void main() {
     expect(engine.position.fen, contains(' b '));
   });
 
-  test('go returns a bestmove', () {
+  test('go returns a bestmove with ponder', () {
     final engine = Engine();
     engine.processCommand('position startpos');
     final response = engine.processCommand('go');
     expect(response, hasLength(1));
     expect(response.first, startsWith('bestmove '));
-    final bestMove = response.first.split(' ').last;
-    expect(bestMove.length >= 4, isTrue);
+    expect(response.first, contains(' ponder '));
+
+    final tokens = response.first.split(' ');
+    expect(tokens.length, greaterThanOrEqualTo(4));
+    expect(tokens[0], 'bestmove');
+    expect(tokens[2], 'ponder');
+    expect(tokens[1].length >= 4, isTrue);
+    expect(tokens[3].length >= 4, isTrue);
   });
 }
