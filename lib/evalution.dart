@@ -180,7 +180,8 @@ class Evalution {
       final count = entry.value;
       blackScore += _getPieceValue(pieceType) * count;
     });
-    // TODO: Add positional evaluation based on piece-square tables.
+    
+    // Evaluate positional multipliers for each piece on the board
     var pieces = chess.board.pieces;
     for (var piece in pieces) {
       if (piece.$2.color == Side.white) {
