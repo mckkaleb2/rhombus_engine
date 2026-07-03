@@ -164,9 +164,9 @@ class Engine {
   }
 
   static const int _defaultSearchDepthMoves = 10;
-  static const int _defaultSearchWidth = 8;
+  static const int _defaultSearchWidth = 16;
   static const int _defaultCandidateMoveCount = 12;
-  static const int _ponderSearchDepthMoves = 1;
+  static const int _ponderSearchDepthMoves = 5;
   static const int _maxSearchPly = 4;
 
   int? _parseGoDepth(List<String> tokens) {
